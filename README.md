@@ -101,4 +101,4 @@ Python, pandas, scikit-learn, LightGBM, Streamlit.
 ## Credits
 
 - Dataset: [UCI Online Retail II](https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci)
-- Started from the public Kaggle notebook [Customer Segmentation with RFM](https://www.kaggle.com/code/buseyldrm/customer-segmentation-with-rfm) by buseyldrm, and extended it with time-based validation, a repeat-purchase model and this app.
+.
