@@ -1,3 +1,4 @@
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -49,9 +50,19 @@ c1.metric("Customers shown", f"{len(filtered):,}")
 c2.metric("Average repeat probability", f"{filtered['repeat_probability'].mean():.0%}")
 c3.metric("Total past spend", f"£{filtered['monetary'].sum():,.0f}")
 
-# chart
-st.subheader("Average repeat probability by segment")
-st.bar_chart(filtered.groupby("segment")["repeat_probability"].mean())
+# chart (percent, axis fixed from 0 to 100)
+st.subheader("Average repeat probability by segment (%)")
+chart_df = (
+    filtered.groupby("segment")["repeat_probability"].mean().mul(100)
+    .rename("avg_probability").reset_index()
+)
+chart = alt.Chart(chart_df).mark_bar().encode(
+    x=alt.X("segment:N", sort="-y", title=None),
+    y=alt.Y("avg_probability:Q", title="Average repeat probability (%)",
+            scale=alt.Scale(domain=[0, 100])),
+    tooltip=["segment", alt.Tooltip("avg_probability:Q", format=".0f", title="Average %")],
+)
+st.altair_chart(chart)
 
 # table
 st.subheader("Customers")
