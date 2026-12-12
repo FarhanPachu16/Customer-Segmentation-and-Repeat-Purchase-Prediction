@@ -4,7 +4,7 @@ Segment retail customers with RFM analysis, check whether the segments really pr
 
 Data: UCI Online Retail II, about 1M transactions from a UK online gift retailer (Dec 2009 to Dec 2011).
 
-**Live app:** [add your Streamlit link here]
+**Live app:** https://customer-segmentation-and-repeat-purchase-prediction-farhan16.streamlit.app/
 
 ## Key results
 
